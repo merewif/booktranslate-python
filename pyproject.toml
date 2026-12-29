@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+name = "booktranslate"
+version = "1.0.0"
+description = "Python client for BookTranslate.ai"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.10,<3"]
+
+[project.urls]
+Documentation = "https://www.booktranslate.ai/developers/docs"
+Repository = "https://github.com/merewif/booktranslate-python"
+
+[tool.setuptools]
+packages = ["booktranslate"]
+[tool.setuptools.package-data]
+booktranslate = ["py.typed"]
