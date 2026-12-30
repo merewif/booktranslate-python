@@ -10,11 +10,11 @@ import httpx
 from pydantic import TypeAdapter, ValidationError
 
 from .models import (
-    ActiveTerm, Analysis, Balance, Book, Error, Glossary, Quote as Price,
+    ActiveTerm, Analysis, AutoStart, Balance, Book, Error, Glossary, Quote as Price,
     RemovedTerms, SavedTerms, Upload,
 )
 
-__all__ = ["BookTranslate", "ApiError", "Quote", "Book", "Balance", "Glossary", "Analysis", "ActiveTerm"]
+__all__ = ["BookTranslate", "AutoStart", "ApiError", "Quote", "Book", "Balance", "Glossary", "Analysis", "ActiveTerm"]
 
 
 class Quote(Price):
@@ -112,6 +112,12 @@ class BookTranslate:
     def remove_glossary_terms(self, project_id: str, terms: list[dict[str, str] | ActiveTerm]) -> RemovedTerms:
         rows = [t.model_dump() if isinstance(t, ActiveTerm) else t for t in terms]
         return RemovedTerms.model_validate_json(self._request(_book(project_id) + "/glossary/remove", {"terms": rows}).content)
+
+    def get_auto_start(self, project_id: str) -> AutoStart:
+        return AutoStart.model_validate_json(self._request(_book(project_id) + "/auto-start").content)
+
+    def set_auto_start(self, project_id: str, action: Literal["enable", "disable", "retry", "manual"]) -> AutoStart:
+        return AutoStart.model_validate_json(self._request(_book(project_id) + "/auto-start", {"action": action}).content)
 
     def start(self, project_id: str, *, confirm_empty_glossary: bool = False) -> Book:
         return Book.model_validate_json(self._request(_book(project_id) + "/start",

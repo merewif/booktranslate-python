@@ -121,3 +121,9 @@ class SavedTerms(Response):
 
 class RemovedTerms(Response):
     removed: list[ActiveTerm]
+
+
+class AutoStart(Response):
+    auto_start: bool
+    glossary_review: Literal['legacy', 'pending', 'reviewing', 'paused', 'complete', 'skipped']
+    can_start_manually: bool
